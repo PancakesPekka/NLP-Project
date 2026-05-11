@@ -1,0 +1,103 @@
+SETUP INSTRUCTIONS
+==================
+
+1. EXTRACT THE ZIP FILE
+   - Extract to your desired location
+
+2. BACKEND SETUP
+   - Open terminal in the 'backend' folder
+   - Run these commands:
+   
+   For Mac/Linux:
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   python3 app.py
+   
+   For Windows:
+   python -m venv venv
+   venv\Scripts\activate
+   pip install -r requirements.txt
+   python app.py
+   
+   ✓ Server will run on http://localhost:5000
+
+3. FRONTEND SETUP (In a new terminal)
+   - Open terminal in the 'frontend' folder
+   - Run these commands:
+   
+   npm install
+   npm start
+   
+   ✓ App will open at http://localhost:3000
+
+4. USING THE APP
+   - Type text in the input box
+   - Click "Analyze" button
+   - View results and statistics
+   - Check history of analyses
+
+5. TO STOP
+   - Press Ctrl+C in both terminals
+
+TROUBLESHOOTING
+================
+
+Issue: "python: command not found"
+Solution: Use python3 instead of python
+
+Issue: "npm: command not found"
+Solution: Install Node.js from nodejs.org
+
+Issue: Backend won't start
+Solution: 
+- Check port 5000 is free
+- Try: pip install textblob flask flask-cors
+
+Issue: Frontend can't connect
+Solution:
+- Make sure backend is running first
+- Check http://localhost:5000 works in browser
+
+QUICK REFERENCE
+===============
+
+Backend: http://localhost:5000
+Frontend: http://localhost:3000
+
+API Endpoints:
+- POST /api/analyze          (send text, get sentiment)
+- GET /api/history           (get past analyses)
+- GET /api/stats            (get statistics)
+- DELETE /api/clear         (clear history)
+
+Example API call:
+curl -X POST http://localhost:5000/api/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"text":"I love this!"}'
+
+Response:
+{
+  "text": "I love this!",
+  "sentiment": "positive",
+  "polarity": 0.5,
+  "subjectivity": 0.6,
+  "confidence": 0.5,
+  "keywords": ["love"]
+}
+
+Files Structure:
+sentiment-analysis/
+├── backend/
+│   ├── app.py                    (Flask backend)
+│   └── requirements.txt           (Python packages)
+├── frontend/
+│   ├── src/
+│   │   ├── App.js                (React main component)
+│   │   ├── App.css               (Styling)
+│   │   └── index.js              (Entry point)
+│   ├── public/
+│   │   └── index.html            (HTML template)
+│   └── package.json              (Node packages)
+├── README.md                      (Documentation)
+└── SETUP.txt                      (This file)
